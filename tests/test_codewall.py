@@ -80,3 +80,21 @@ class Pages(unittest.TestCase):
         self.assertEqual(response.mimetype, "application/pdf")
         self.assertTrue(response.data.startswith(b"%PDF"))
         response.close()
+
+    @patch("app.get_history", return_value=[])
+    @patch("app.save_result", return_value=4)
+    def test_comparison_tokenizes_each_file_once(self, save, history):
+        self.sign_in()
+        html = self.client.get("/").get_data(as_text=True)
+        token = re.search(r'name="csrf_token"\s+value="([^"]+)"', html)[1]
+        data = {
+            "csrf_token": token,
+            "file1": (io.BytesIO(b"x = 1\ny = 2\n"), "a.py"),
+            "file2": (io.BytesIO(b"a = 3\nb = 4\n"), "b.py"),
+        }
+        with patch("similarity.tokenize", wraps=tokenize) as tokenize_spy:
+            response = self.client.post("/compare", data=data)
+        self.assertEqual(response.status_code, 200)
+        self.assertIn(b"100.0%", response.data)
+        save.assert_called_once_with("a.py", "b.py", 100, 100, 100, "High", 7)
+        self.assertEqual(tokenize_spy.call_count, 2)

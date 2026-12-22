@@ -14,7 +14,7 @@ from flask import (
 )
 from config import Config, ALLOWED_EXTENSIONS
 from database import save_result, get_history, get_result
-from similarity import compare_code, highlight_matches
+from similarity import compare_code
 from werkzeug.utils import secure_filename
 
 app = Flask(__name__)
@@ -71,9 +71,6 @@ def compare():
         result = compare_code(
             code1, code2, name1, name2
         )
-        lines1, lines2 = highlight_matches(
-            code1, code2, name1, name2
-        )
 
         comparison_id = save_result(
             name1, name2,
@@ -89,9 +86,7 @@ def compare():
             result=result,
             file1=name1,
             file2=name2,
-            comparison_id=comparison_id,
-            lines1=lines1,
-            lines2=lines2
+            comparison_id=comparison_id
         )
 
     except (ValueError, UnicodeError):
