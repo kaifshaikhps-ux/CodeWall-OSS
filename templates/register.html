@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="auth-container">
+    <div class="auth-card">
+
+        <div class="auth-brand">CodeWall</div>
+
+        <h1>Create Account</h1>
+        <p>Start analyzing source code with CodeWall.</p>
+
+        <form method="POST" action="/register">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+            <label>Username</label>
+            <input type="text" name="username"
+                   placeholder="Enter your username"
+                   maxlength="100" required>
+
+            <label>Email Address</label>
+            <input type="email" name="email"
+                   placeholder="Enter your email"
+                   maxlength="255" required>
+
+            <label>Password</label>
+            <input type="password" name="password"
+                   placeholder="Minimum 8 characters"
+                   minlength="8" required>
+
+            <button type="submit" class="auth-btn">
+                Create Account
+            </button>
+
+        </form>
+
+        <div class="auth-footer">
+            Already have an account?
+            <a href="/login">Sign In</a>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

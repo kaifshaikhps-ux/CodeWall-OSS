@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="hero">
+    <p class="eyebrow">ANALYSIS COMPLETE</p>
+    <h1>Comparison Results</h1>
+    <p>{{ file1 }} vs {{ file2 }}</p>
+</section>
+
+<section class="panel result-panel">
+
+    <p>Overall Similarity</p>
+
+    <div class="score {{ result.level|lower }}">
+        {{ result.similarity }}%
+    </div>
+
+    <div class="score-circle"
+     data-score="{{ result.similarity }}">
+
+    <div class="circle-inner">
+
+        <span class="circle-value {{ result.level|lower }}">
+            {{ result.similarity }}%
+        </span>
+
+        <span class="circle-label">
+            SIMILARITY
+        </span>
+
+    </div>
+
+</div>
+
+    <div class="progress">
+    <div class="progress-fill"
+         data-score="{{ result.similarity }}">
+    </div>
+</div>
+
+</section>
+
+<div class="stats">
+
+    <div class="card">
+        <p>Jaccard Similarity</p>
+        <h2>{{ result.jaccard }}%</h2>
+        <p>Token set comparison</p>
+    </div>
+
+    <div class="card">
+        <p>LCS Similarity</p>
+        <h2>{{ result.lcs }}%</h2>
+        <p>Token sequence comparison</p>
+    </div>
+
+</div>
+
+<section class="panel">
+    <h2>Analysis Summary</h2>
+
+    <p>
+        The uploaded files have a
+        {{ result.similarity }}% similarity score.
+        Similarity alone does not prove plagiarism.
+    </p>
+
+    <div class="actions">
+
+        <a class="primary-btn"
+   href="/download/{{ comparison_id }}">
+    Download PDF Report
+</a>
+
+        <a class="secondary-btn" href="/">
+            New Comparison
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}

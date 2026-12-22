@@ -1,0 +1,13 @@
+.env
+venv/
+__pycache__/
+*.pyc
+.vscode/
+test_db.py
+.venv/
+.env.*
+!.env.example
+*.pem
+*.key
+*.sql.gz
+*.sqlite*

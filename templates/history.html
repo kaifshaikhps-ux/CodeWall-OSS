@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="hero">
+    <p class="eyebrow">ANALYSIS RECORDS</p>
+    <h1>Comparison History</h1>
+    <p>Manage previous source code comparisons.</p>
+</section>
+
+<section class="panel">
+
+    <div class="history-header">
+        <h2>All Comparisons</h2>
+
+        {% if history %}
+        <form action="/clear-history" method="POST"
+              onsubmit="return confirm('Delete all records permanently?')">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button class="danger-btn" type="submit">
+                Clear All History
+            </button>
+        </form>
+        {% endif %}
+    </div>
+
+    <div class="table-wrap">
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>File 1</th>
+                <th>File 2</th>
+                <th>Jaccard</th>
+                <th>LCS</th>
+                <th>Similarity</th>
+                <th>Level</th>
+                <th>Actions</th>
+            </tr>
+
+            {% for item in history %}
+            <tr>
+                <td>{{ item.id }}</td>
+                <td>{{ item.file1 }}</td>
+                <td>{{ item.file2 }}</td>
+                <td>{{ item.jaccard }}%</td>
+                <td>{{ item.lcs }}%</td>
+                <td>{{ item.similarity }}%</td>
+                <td class="{{ item.level|lower }}">
+                    {{ item.level }}
+                </td>
+
+                <td>
+                    <div class="table-actions">
+                        <a class="download-btn"
+                           href="/download/{{ item.id }}">
+                            PDF
+                        </a>
+
+                        <form action="/delete/{{ item.id }}"
+                              method="POST"
+                              onsubmit="return confirm('Delete this record?')">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                            <button class="danger-btn" type="submit">
+                                Delete
+                            </button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+
+            {% else %}
+            <tr>
+                <td colspan="8">
+                    No comparison records found.
+                </td>
+            </tr>
+            {% endfor %}
+
+        </table>
+    </div>
+
+</section>
+
+{% endblock %}

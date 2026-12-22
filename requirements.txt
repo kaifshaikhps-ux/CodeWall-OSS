@@ -1,0 +1,8 @@
+Flask
+mysql-connector-python
+python-dotenv
+Pygments
+gunicorn
+reportlab
+Flask-WTF
+certifi
